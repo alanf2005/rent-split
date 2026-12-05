@@ -1,21 +1,24 @@
+// Person 3 owns this page layout (task 11).
+// The cards are separate files so each owner edits only their own:
+//   BalanceCard        -> Person 2 (components/expenses/BalanceCard.jsx)
+//   ChoresThisWeekCard -> Person 3 (components/chores/ChoresThisWeekCard.jsx)
+//   ActivityFeed       -> Person 3 (components/chores/ActivityFeed.jsx)
 import PageHeader from '../components/PageHeader.jsx';
 import Card from '../components/Card.jsx';
-import Placeholder from '../components/Placeholder.jsx';
+import BalanceCard from '../components/expenses/BalanceCard.jsx';
+import ChoresThisWeekCard from '../components/chores/ChoresThisWeekCard.jsx';
+import ActivityFeed from '../components/chores/ActivityFeed.jsx';
+import { useAuth } from '../auth/AuthContext.jsx';
 
 export default function Dashboard() {
+  const { user, household } = useAuth();
   return (
     <>
-      <PageHeader title="Good evening, Resident A" subtitle="Apt 4B · Week of Nov 16" />
+      <PageHeader title={`Hi, ${user.name}`} subtitle={household.name} />
       <div className="grid-2">
-        <Card title="Your balance">
-          <Placeholder owner="Person 2" tasks={['Task 17: BalanceCard']} />
-        </Card>
-        <Card title="Chores this week">
-          <Placeholder owner="Person 3" tasks={['Task 23: ChoresThisWeekCard with Mark done']} />
-        </Card>
-        <Card title="Recent activity">
-          <Placeholder owner="Person 3" tasks={['Task 23: latest expenses, payments, and chores done']} />
-        </Card>
+        <Card title="Your balance"><BalanceCard /></Card>
+        <Card title="Chores this week"><ChoresThisWeekCard /></Card>
+        <Card title="Recent activity"><ActivityFeed /></Card>
       </div>
     </>
   );

@@ -25,3 +25,7 @@
   .topbar { padding: 12px 16px 0; }
   .page { padding: 4px 16px 90px; }
 }
+
+/* Log out button in the nav */
+.sidenav-logout { background: none; border: 1px solid #ffffff55; color: #fff; border-radius: 6px; padding: 4px 8px; font-size: 0.75rem; cursor: pointer; }
+.sidenav-logout:hover { background: var(--teal-2); }
