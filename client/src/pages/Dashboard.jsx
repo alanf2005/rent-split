@@ -12,13 +12,17 @@ import { useAuth } from '../auth/AuthContext.jsx';
 
 export default function Dashboard() {
   const { user, household } = useAuth();
+  const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  const firstName = user.name.split(' ')[0];
+
   return (
     <>
-      <PageHeader title={`Hi, ${user.name}`} subtitle={household.name} />
+      <PageHeader title={`Hi, ${firstName}`} subtitle={`${household.name} · ${today}`} />
       <div className="grid-2">
         <Card title="Your balance"><BalanceCard /></Card>
         <Card title="Chores this week"><ChoresThisWeekCard /></Card>
-        <Card title="Recent activity"><ActivityFeed /></Card>
+        {/* Full width so the feed reads as one list under the two summary cards */}
+        <Card title="Recent activity" style={{ gridColumn: '1 / -1' }}><ActivityFeed /></Card>
       </div>
     </>
   );
